@@ -1,0 +1,8 @@
+spring:
+  task:
+    scheduling:
+      enabled: false
+
+app:
+  jobs:
+    poll-interval-ms: 600000

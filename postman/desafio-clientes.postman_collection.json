@@ -1,0 +1,146 @@
+{
+  "info": {
+    "name": "Desafio Clientes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "email",
+      "value": "admin@desafio.local"
+    },
+    {
+      "key": "password",
+      "value": "admin123"
+    },
+    {
+      "key": "customerId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Usuario autenticado",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Criar cliente MG",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Silva\",\n  \"document\": \"12345678901\",\n  \"address\": {\n    \"zipCode\": \"30130-010\",\n    \"number\": \"100\",\n    \"complement\": \"Apto 301\"\n  },\n  \"consumerUnits\": [\n    {\n      \"name\": \"Minha casa\",\n      \"installationNumber\": \"INST-0001\",\n      \"address\": {\n        \"zipCode\": \"30130-010\",\n        \"number\": \"100\",\n        \"complement\": \"Apto 301\"\n      }\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers/{{customerId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Silva Atualizada\",\n  \"document\": \"12345678901\",\n  \"address\": {\n    \"zipCode\": \"30130-010\",\n    \"number\": \"101\",\n    \"complement\": \"Casa\"\n  },\n  \"consumerUnits\": [\n    {\n      \"name\": \"Minha casa\",\n      \"installationNumber\": \"INST-0001\",\n      \"address\": {\n        \"zipCode\": \"30130-010\",\n        \"number\": \"101\",\n        \"complement\": \"Casa\"\n      }\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/customers"
+          }
+        },
+        {
+          "name": "Buscar cliente por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/customers/{{customerId}}"
+          }
+        },
+        {
+          "name": "Listar ultimos 20",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/customers/latest?limit=20"
+          }
+        },
+        {
+          "name": "Deletar cliente",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/customers/{{customerId}}"
+          }
+        },
+        {
+          "name": "Criar cliente em estado bloqueado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente SP\",\n  \"document\": \"98765432100\",\n  \"address\": {\n    \"zipCode\": \"30130-010\",\n    \"number\": \"100\"\n  },\n  \"consumerUnits\": [\n    {\n      \"name\": \"Unidade SP\",\n      \"installationNumber\": \"INST-SP-0001\",\n      \"address\": {\n        \"zipCode\": \"01001-000\",\n        \"number\": \"100\"\n      }\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

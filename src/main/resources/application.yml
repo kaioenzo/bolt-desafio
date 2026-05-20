@@ -1,0 +1,76 @@
+server:
+  port: 8082
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: false
+
+spring:
+  application:
+    name: desafio-clientes
+  datasource:
+    url: jdbc:h2:mem:desafio;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  viacep:
+    base-url: https://viacep.com.br/ws
+    timeout-ms: 1500
+  address-verification:
+    batch-size: 20
+    scheduler-pool-size: 2
+    fixed-delay-ms: 30000
+    initial-delay-ms: 10000
+  security:
+    seed-user:
+      email: ${APP_SECURITY_SEED_EMAIL:admin@desafio.local}
+      password: ${APP_SECURITY_SEED_PASSWORD:admin123}
+      enabled: ${APP_SECURITY_SEED_ENABLED:true}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      viacep:
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
+        sliding-window-size: 5
+        permitted-number-of-calls-in-half-open-state: 1
+        wait-duration-in-open-state: 30s
+        record-exceptions:
+          - org.springframework.web.client.RestClientException
+  retry:
+    instances:
+      viacep:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        enable-randomized-wait: true
+        randomized-wait-factor: 0.25
+        retry-exceptions:
+          - org.springframework.web.client.RestClientException
